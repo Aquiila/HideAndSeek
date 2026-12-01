@@ -11,7 +11,19 @@ package com.aquiila.hideandseek.match
  * The record stores an area id, a duration, and a zone radius.
  * The city, the border, and the station ids stay in the place file.
  * The hider's location and the chosen station stay on the hider phone.
+ * currentSeekerPosition is where the seekers are now. It is not stored yet.
  */
+
+/**
+ * A point is a latitude and a longitude.
+ * currentSeekerPosition is the live one: where the seekers are now.
+ * A later radar question stores its own copy of this point at ask time.
+ * That copy is not named currentSeekerPosition. Neither value is on the match yet.
+ */
+data class Point(
+    val latitude: Double,
+    val longitude: Double,
+)
 
 enum class Side {
     Hide,
@@ -89,6 +101,12 @@ object MatchFields {
         AREA_ID,
     )
 
+    /**
+     * Where the seekers are now. Not in allowed, so this version does not write it.
+     * A radar snapshot is a separate copy of the point and does not use this name.
+     */
+    const val CURRENT_SEEKER_POSITION = "currentSeekerPosition"
+
     /** The hider's location and chosen station stay on the hider phone. */
     val hiderPhoneOnly = setOf(
         "hiderLocation",
@@ -108,6 +126,12 @@ object MatchFields {
         }
         require(fields.keys.none { it in placeFileOnly }) {
             "Match refused a field that lives in the place file"
+        }
+        require(CURRENT_SEEKER_POSITION !in fields) {
+            "currentSeekerPosition is not on the match yet"
+        }
+        require(fields.keys.none { it == "latitude" || it == "longitude" }) {
+            "A latitude and a longitude belong on a point, not as their own match fields"
         }
         require(fields.keys.all { it in allowed }) { "Match refused an unknown field" }
         return fields

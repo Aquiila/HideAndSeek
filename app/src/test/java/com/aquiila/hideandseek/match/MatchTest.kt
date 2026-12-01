@@ -7,6 +7,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -144,12 +145,27 @@ class MatchTest {
         assertFalse(started.containsKey("cityId"))
         assertFalse(started.containsKey("border"))
         assertFalse(started.containsKey("stationId"))
-        assertFalse("latitude" in MatchFields.hiderPhoneOnly)
-        assertFalse("longitude" in MatchFields.hiderPhoneOnly)
-        assertFalse("latitude" in MatchFields.placeFileOnly)
-        assertFalse("longitude" in MatchFields.placeFileOnly)
+        assertFalse(started.containsKey(MatchFields.CURRENT_SEEKER_POSITION))
+        assertFalse(MatchFields.CURRENT_SEEKER_POSITION in MatchFields.allowed)
         assertEquals(Phase.Hiding, phaseOf(record, 1_000L))
         assertEquals(Phase.Seeking, phaseOf(record, 1_000L + 60 * 60_000L))
+    }
+
+    @Test
+    fun currentSeekerPositionIsAPointAndStaysOffTheMatch() {
+        val here = Point(latitude = 49.28, longitude = -123.12)
+        assertEquals(49.28, here.latitude, 0.0)
+        assertEquals(-123.12, here.longitude, 0.0)
+        assertFalse(MatchFields.CURRENT_SEEKER_POSITION in MatchFields.allowed)
+        assertFalse(MatchFields.CURRENT_SEEKER_POSITION in MatchFields.hiderPhoneOnly)
+        assertFalse(MatchFields.CURRENT_SEEKER_POSITION in MatchFields.placeFileOnly)
+        val error = assertThrows(IllegalArgumentException::class.java) {
+            MatchFields.checked(mapOf(MatchFields.CURRENT_SEEKER_POSITION to here))
+        }
+        assertTrue(error.message!!.contains("currentSeekerPosition"))
+        assertThrows(IllegalArgumentException::class.java) {
+            MatchFields.checked(mapOf("latitude" to here.latitude, "longitude" to here.longitude))
+        }
     }
 
     @Test
