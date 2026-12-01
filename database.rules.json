@@ -1,0 +1,38 @@
+{
+  "rules": {
+    "matches": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists() && newData.child('hostId').val() === auth.uid && newData.child('code').val() === $code && (newData.child('hostSide').val() === 'hide' || newData.child('hostSide').val() === 'seek') && newData.numChildren() === 3 && !newData.hasChild('cityId') && !newData.hasChild('border') && !newData.hasChild('hiderLocation') && !newData.hasChild('chosenStation')",
+        ".validate": "!newData.hasChild('cityId') && !newData.hasChild('border') && !newData.hasChild('hiderLocation') && !newData.hasChild('latitude') && !newData.hasChild('longitude') && !newData.hasChild('chosenStation') && !newData.hasChild('stationId')",
+        "code": {
+          ".write": "auth != null && !data.exists() && newData.val() === $code"
+        },
+        "hostId": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+        },
+        "hostSide": {
+          ".write": "auth != null && !data.exists() && (newData.val() === 'hide' || newData.val() === 'seek')"
+        },
+        "seekerId": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid && newData.val() !== data.parent().child('hostId').val()"
+        },
+        "hiderId": {
+          ".write": "auth != null && !data.exists() && auth.uid === data.parent().child('hostId').val() && (newData.val() === data.parent().child('hostId').val() || newData.val() === data.parent().child('seekerId').val())"
+        },
+        "hidingStart": {
+          ".write": "auth != null && !data.exists() && auth.uid === data.parent().child('hostId').val() && newData.isNumber()"
+        },
+        "duration": {
+          ".write": "auth != null && !data.exists() && auth.uid === data.parent().child('hostId').val() && newData.isNumber()"
+        },
+        "zoneRadius": {
+          ".write": "auth != null && !data.exists() && auth.uid === data.parent().child('hostId').val() && newData.isNumber()"
+        },
+        "areaId": {
+          ".write": "auth != null && !data.exists() && auth.uid === data.parent().child('hostId').val() && newData.isString()"
+        }
+      }
+    }
+  }
+}
