@@ -1,14 +1,12 @@
 package com.aquiila.hideandseek.place
 
 /**
- * Plain numbers the rules can read.
- *
- * A city is only an id and a name. The border is not part of the city.
- * A match plays a playable area: one closed ring, and the station ids inside it.
- * That area can cover part of one city, or parts of several cities, because each
- * station remembers its own city id.
- *
- * Medium size stays separate. A match copies those two numbers.
+ * This file holds the places a match can use.
+ * A city is just an id and a name.
+ * The border is a playable area: one closed ring and the stations inside it.
+ * An area can be part of one city, or parts of several cities.
+ * Each station records which city it belongs to.
+ * Medium size is separate: 60 minutes and a 500 m zone.
  */
 
 enum class TransitMode {
