@@ -9,7 +9,8 @@ package com.aquiila.hideandseek.match
  * It does not mean that phone is the seeker.
  *
  * The record stores an area id, a duration, and a zone radius.
- * It does not store a city id, the border, the hider's location, or the chosen station.
+ * The city, the border, and the station ids stay in the place file.
+ * The hider's location and the chosen station stay on the hider phone.
  */
 
 enum class Side {
@@ -88,19 +89,26 @@ object MatchFields {
         AREA_ID,
     )
 
-    /** These never go on the match, even if a caller asks. */
-    val forbidden = setOf(
+    /** The hider's location and chosen station stay on the hider phone. */
+    val hiderPhoneOnly = setOf(
+        "hiderLocation",
+        "chosenStation",
+    )
+
+    /** The city, the border, and the station ids live in the place file. The match stores the area id. */
+    val placeFileOnly = setOf(
         "cityId",
         "border",
-        "hiderLocation",
-        "latitude",
-        "longitude",
-        "chosenStation",
         "stationId",
     )
 
     fun checked(fields: Map<String, Any>): Map<String, Any> {
-        require(fields.keys.none { it in forbidden }) { "Match refused a private field" }
+        require(fields.keys.none { it in hiderPhoneOnly }) {
+            "Match refused a field that stays on the hider phone"
+        }
+        require(fields.keys.none { it in placeFileOnly }) {
+            "Match refused a field that lives in the place file"
+        }
         require(fields.keys.all { it in allowed }) { "Match refused an unknown field" }
         return fields
     }

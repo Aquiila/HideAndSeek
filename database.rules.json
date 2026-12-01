@@ -4,7 +4,7 @@
       "$code": {
         ".read": "auth != null",
         ".write": "auth != null && !data.exists() && newData.child('hostId').val() === auth.uid && newData.child('code').val() === $code && (newData.child('hostSide').val() === 'hide' || newData.child('hostSide').val() === 'seek') && newData.numChildren() === 3 && !newData.hasChild('cityId') && !newData.hasChild('border') && !newData.hasChild('hiderLocation') && !newData.hasChild('chosenStation')",
-        ".validate": "!newData.hasChild('cityId') && !newData.hasChild('border') && !newData.hasChild('hiderLocation') && !newData.hasChild('latitude') && !newData.hasChild('longitude') && !newData.hasChild('chosenStation') && !newData.hasChild('stationId')",
+        ".validate": "!newData.hasChild('cityId') && !newData.hasChild('border') && !newData.hasChild('hiderLocation') && !newData.hasChild('chosenStation') && !newData.hasChild('stationId')",
         "code": {
           ".write": "auth != null && !data.exists() && newData.val() === $code"
         },

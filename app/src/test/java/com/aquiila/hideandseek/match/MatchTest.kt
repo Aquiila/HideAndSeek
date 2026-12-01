@@ -137,9 +137,17 @@ class MatchTest {
             durationMinutes = mediumSize.hidingMinutes,
             zoneRadiusMeters = mediumSize.zoneRadiusMeters,
         )!!
-        assertTrue(started.keys.none { it in MatchFields.forbidden })
+        assertTrue(started.keys.none { it in MatchFields.hiderPhoneOnly })
+        assertTrue(started.keys.none { it in MatchFields.placeFileOnly })
+        assertFalse(started.containsKey("hiderLocation"))
+        assertFalse(started.containsKey("chosenStation"))
         assertFalse(started.containsKey("cityId"))
         assertFalse(started.containsKey("border"))
+        assertFalse(started.containsKey("stationId"))
+        assertFalse("latitude" in MatchFields.hiderPhoneOnly)
+        assertFalse("longitude" in MatchFields.hiderPhoneOnly)
+        assertFalse("latitude" in MatchFields.placeFileOnly)
+        assertFalse("longitude" in MatchFields.placeFileOnly)
         assertEquals(Phase.Hiding, phaseOf(record, 1_000L))
         assertEquals(Phase.Seeking, phaseOf(record, 1_000L + 60 * 60_000L))
     }
