@@ -95,12 +95,14 @@ val stations = listOf(
 )
 
 /**
- * The area this version ships. The ring is part of Vancouver, not the city itself.
+ * The area this version ships. The host names an area.
+ * If they do not, the name is the city, then Area, then a number.
+ * This one is Vancouver_Area_001. An area may be a whole city.
  * It uses the same four stations.
  */
 val playableArea = PlayableArea(
-    id = "vancouver-part",
-    name = "Part of Vancouver",
+    id = "vancouver-area-001",
+    name = "Vancouver_Area_001",
     border = listOf(
         Coordinates(latitude = 49.28277, longitude = -123.22198),
         Coordinates(latitude = 49.25838, longitude = -123.21539),
